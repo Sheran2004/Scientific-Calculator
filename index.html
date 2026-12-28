@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="display-container">
+            <div id="mem-indicator"></div>
+            <div id="history"></div>
+            <input type="text" id="display" placeholder="0" readonly>
+        </div>
+
+        <div class="buttons">
+            <!-- Memory & Mode -->
+            <button class="btn-mem" onclick="memClear()">MC</button>
+            <button class="btn-mem" onclick="memRecall()">MR</button>
+            <button class="btn-mem" onclick="memAdd()">M+</button>
+            <button class="btn-mem" onclick="memSub()">M-</button>
+
+            <!-- Scientific Row 1 -->
+            <button class="btn-sci" id="mode-btn" onclick="toggleDeg()">DEG</button>
+            <button class="btn-sci" onclick="scientific('sin')">sin</button>
+            <button class="btn-sci" onclick="scientific('cos')">cos</button>
+            <button class="btn-sci" onclick="scientific('tan')">tan</button>
+
+            <!-- Scientific Row 2 -->
+            <button class="btn-sci" onclick="appendToDisplay('Math.PI')">π</button>
+            <button class="btn-sci" onclick="scientific('log')">log</button>
+            <button class="btn-sci" onclick="scientific('ln')">ln</button>
+            <button class="btn-sci" onclick="scientific('sqrt')">√</button>
+
+            <!-- Standard Controls -->
+            <button class="btn-clear" onclick="clearDisplay()">AC</button>
+            <button class="btn-del" onclick="deleteLast()">DEL</button>
+            <button class="btn-op" onclick="appendToDisplay('(')">(</button>
+            <button class="btn-op" onclick="appendToDisplay(')')">)</button>
+
+            <!-- Numbers & Operators -->
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button class="btn-op" onclick="appendToDisplay('/')">÷</button>
+
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button class="btn-op" onclick="appendToDisplay('*')">×</button>
+
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button class="btn-op" onclick="appendToDisplay('-')">−</button>
+
+            <button onclick="appendToDisplay('0')">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            <button class="btn-equal" onclick="calculate()">=</button>
+            <button class="btn-op" onclick="appendToDisplay('+')">+</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
