@@ -60,6 +60,70 @@ function calculate() {
     } catch (e) { display.value = "Error"; setTimeout(clearDisplay, 1500); }
 }
 
+// Equation Solver Tabs & Logic
+function switchTab(type) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('linear-box').style.display = 'none';
+    document.getElementById('quad-box').style.display = 'none';
+    document.getElementById('solver-result').innerText = "Result will appear here...";
+
+    if (type === 'linear') {
+        event.target.classList.add('active');
+        document.getElementById('linear-box').style.display = 'block';
+    } else {
+        event.target.classList.add('active');
+        document.getElementById('quad-box').style.display = 'block';
+    }
+}
+
+function solveLinear() {
+    let a = parseFloat(document.getElementById('lin-a').value);
+    let b = parseFloat(document.getElementById('lin-a').value); // wait, let's fix b
+    // Correction:
+    // ax + b = 0 => x = -b / a
+}
+
+// Let's rewrite solveLinear properly
+function solveLinear() {
+    let a = parseFloat(document.getElementById('lin-a').value);
+    let b = parseFloat(document.getElementById('lin-b').value);
+    let resultDiv = document.getElementById('solver-result');
+
+    if (isNaN(a) || isNaN(b)) { resultDiv.innerText = "Error: Input values"; return; }
+    if (a === 0) {
+        resultDiv.innerText = b === 0 ? "Infinite solutions" : "No solution";
+        return;
+    }
+
+    let x = -b / a;
+    resultDiv.innerText = `x = ${parseFloat(x.toFixed(4))}`;
+}
+
+function solveQuadratic() {
+    let a = parseFloat(document.getElementById('quad-a').value);
+    let b = parseFloat(document.getElementById('quad-b').value);
+    let c = parseFloat(document.getElementById('quad-c').value);
+    let resultDiv = document.getElementById('solver-result');
+
+    if (isNaN(a) || isNaN(b) || isNaN(c)) { resultDiv.innerText = "Error: Input values"; return; }
+    if (a === 0) {
+        resultDiv.innerText = "Not quadratic (a=0)";
+        return;
+    }
+
+    let discriminant = b * b - 4 * a * c;
+    if (discriminant < 0) {
+        resultDiv.innerText = "Roots are complex.";
+    } else if (discriminant === 0) {
+        let x = -b / (2 * a);
+        resultDiv.innerText = `x = ${parseFloat(x.toFixed(4))}`;
+    } else {
+        let x1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+        let x2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+        resultDiv.innerText = `x1 = ${parseFloat(x1.toFixed(4))}, x2 = ${parseFloat(x2.toFixed(4))}`;
+    }
+}
+
 document.addEventListener('keydown', (e) => {
     if (e.key >= 0 && e.key <= 9 || e.key === '.') appendToDisplay(e.key);
     if (['+', '-', '*', '/'].includes(e.key)) appendToDisplay(e.key);

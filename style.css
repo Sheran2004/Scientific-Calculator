@@ -16,10 +16,19 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
     background-color: var(--bg-color);
     font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+}
+
+.main-wrapper {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
 }
 
 .calculator {
@@ -30,49 +39,83 @@ body {
     width: 350px;
 }
 
-.display-container {
-    background-color: #111;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
-
-#mem-indicator { color: #f1c40f; font-size: 12px; height: 15px; margin-bottom: 5px; }
-#history { color: #888; font-size: 12px; height: 18px; text-align: right; }
-#display {
-    width: 100%;
-    background: transparent;
-    border: none;
-    color: var(--text-color);
-    font-size: 32px;
-    text-align: right;
-    outline: none;
-}
-
-.buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-}
-
-button {
-    padding: 12px 5px;
-    font-size: 15px;
-    font-weight: 600;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    background-color: var(--btn-bg);
-    color: var(--text-color);
-    transition: 0.2s;
-}
-
+.display-container { background-color: #111; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+#display { width: 100%; background: transparent; border: none; color: var(--text-color); font-size: 32px; text-align: right; outline: none; }
+.buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+button { padding: 12px 5px; font-size: 15px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; background-color: var(--btn-bg); color: var(--text-color); transition: 0.2s; }
 button:hover { background-color: var(--btn-hover); }
-
 .btn-op { background-color: var(--op-color); }
 .btn-sci { background-color: var(--sci-color); }
 .btn-mem { background-color: var(--mem-color); }
 .btn-tool { background-color: var(--tool-color); }
 .btn-clear { background-color: var(--clear-color); }
 .btn-equal { background-color: var(--equal-color); }
-.btn-del { background-color: #95a5a6; }
+
+/* Solver Side Panel */
+.solver-panel {
+    background-color: var(--calc-bg);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+    width: 260px;
+    color: var(--text-color);
+}
+.solver-panel h3 {
+    margin-top: 0;
+    font-size: 18px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+    text-align: center;
+}
+.solver-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+.tab-btn {
+    flex: 1;
+    padding: 8px;
+    font-size: 13px;
+    background: #404040;
+}
+.tab-btn.active {
+    background: var(--sci-color);
+}
+.solver-box p {
+    text-align: center;
+    margin: 5px 0 10px 0;
+    font-weight: 600;
+    color: var(--op-color);
+}
+.solver-input {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+.solver-box input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    background: #404040;
+    color: white;
+    text-align: center;
+    font-size: 15px;
+    outline: none;
+}
+.solve-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+.solver-result {
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--equal-color);
+    word-break: break-all;
+    background: #111;
+    padding: 10px;
+    border-radius: 5px;
+    min-height: 25px;
+    text-align: center;
+}

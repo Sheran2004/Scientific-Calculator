@@ -3,67 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ultimate Pro Calculator</title>
+    <title>Ultimate Pro Calculator & Solver</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="calculator">
-        <div class="display-container">
-            <div id="mem-indicator"></div>
-            <div id="history"></div>
-            <input type="text" id="display" placeholder="0" readonly>
+    <div class="main-wrapper">
+        <!-- Main Calculator -->
+        <div class="calculator">
+            <div class="display-container">
+                <div id="mem-indicator"></div>
+                <div id="history"></div>
+                <input type="text" id="display" placeholder="0" readonly>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-mem" onclick="memClear()">MC</button>
+                <button class="btn-mem" onclick="memRecall()">MR</button>
+                <button class="btn-mem" onclick="memAdd()">M+</button>
+                <button class="btn-mem" onclick="memSub()">M-</button>
+
+                <button class="btn-sci" id="mode-btn" onclick="toggleDeg()">DEG</button>
+                <button class="btn-sci" onclick="scientific('sin')">sin</button>
+                <button class="btn-sci" onclick="scientific('cos')">cos</button>
+                <button class="btn-sci" onclick="scientific('tan')">tan</button>
+
+                <button class="btn-sci" onclick="appendToDisplay('Math.PI')">π</button>
+                <button class="btn-sci" onclick="scientific('log')">log</button>
+                <button class="btn-sci" onclick="scientific('pow')">x^y</button>
+                <button class="btn-sci" onclick="scientific('sqrt')">√</button>
+
+                <button class="btn-tool" onclick="convert('deg2rad')">D→R</button>
+                <button class="btn-tool" onclick="convert('rad2deg')">R→D</button>
+                <button class="btn-tool" onclick="scientific('fact')">n!</button>
+                <button class="btn-tool" onclick="scientific('exp')">exp</button>
+
+                <button class="btn-clear" onclick="clearDisplay()">AC</button>
+                <button class="btn-del" onclick="deleteLast()">DEL</button>
+                <button class="btn-op" onclick="appendToDisplay('(')">(</button>
+                <button class="btn-op" onclick="appendToDisplay(')')">)</button>
+
+                <button onclick="appendToDisplay('7')">7</button>
+                <button onclick="appendToDisplay('8')">8</button>
+                <button onclick="appendToDisplay('9')">9</button>
+                <button class="btn-op" onclick="appendToDisplay('/')">÷</button>
+
+                <button onclick="appendToDisplay('4')">4</button>
+                <button onclick="appendToDisplay('5')">5</button>
+                <button onclick="appendToDisplay('6')">6</button>
+                <button class="btn-op" onclick="appendToDisplay('*')">×</button>
+
+                <button onclick="appendToDisplay('1')">1</button>
+                <button onclick="appendToDisplay('2')">2</button>
+                <button onclick="appendToDisplay('3')">3</button>
+                <button class="btn-op" onclick="appendToDisplay('-')">−</button>
+
+                <button onclick="appendToDisplay('0')">0</button>
+                <button onclick="appendToDisplay('.')">.</button>
+                <button class="btn-equal" onclick="calculate()">=</button>
+                <button class="btn-op" onclick="appendToDisplay('+')">+</button>
+            </div>
         </div>
 
-        <div class="buttons">
-            <!-- Memory -->
-            <button class="btn-mem" onclick="memClear()">MC</button>
-            <button class="btn-mem" onclick="memRecall()">MR</button>
-            <button class="btn-mem" onclick="memAdd()">M+</button>
-            <button class="btn-mem" onclick="memSub()">M-</button>
+        <!-- Equation Solver Side Panel -->
+        <div class="solver-panel">
+            <h3>Equation Solver</h3>
 
-            <!-- Advanced Scientific -->
-            <button class="btn-sci" id="mode-btn" onclick="toggleDeg()">DEG</button>
-            <button class="btn-sci" onclick="scientific('sin')">sin</button>
-            <button class="btn-sci" onclick="scientific('cos')">cos</button>
-            <button class="btn-sci" onclick="scientific('tan')">tan</button>
+            <!-- Type Selector -->
+            <div class="solver-tabs">
+                <button class="tab-btn active" onclick="switchTab('linear')">Linear</button>
+                <button class="tab-btn" onclick="switchTab('quadratic')">Quadratic</button>
+            </div>
 
-            <button class="btn-sci" onclick="appendToDisplay('Math.PI')">π</button>
-            <button class="btn-sci" onclick="scientific('log')">log</button>
-            <button class="btn-sci" onclick="scientific('pow')">x^y</button>
-            <button class="btn-sci" onclick="scientific('sqrt')">√</button>
+            <!-- Linear Solver (ax + b = 0) -->
+            <div id="linear-box" class="solver-box">
+                <p>ax + b = 0</p>
+                <div class="solver-input">
+                    <input type="number" id="lin-a" placeholder="a">
+                    <input type="number" id="lin-b" placeholder="b">
+                </div>
+                <button class="btn-equal solve-btn" onclick="solveLinear()">Solve Linear</button>
+            </div>
 
-            <!-- Conversion/Tools -->
-            <button class="btn-tool" onclick="convert('deg2rad')">D→R</button>
-            <button class="btn-tool" onclick="convert('rad2deg')">R→D</button>
-            <button class="btn-tool" onclick="scientific('fact')">n!</button>
-            <button class="btn-tool" onclick="scientific('exp')">exp</button>
+            <!-- Quadratic Solver (ax² + bx + c = 0) -->
+            <div id="quad-box" class="solver-box" style="display: none;">
+                <p>ax² + bx + c = 0</p>
+                <div class="solver-input">
+                    <input type="number" id="quad-a" placeholder="a">
+                    <input type="number" id="quad-b" placeholder="b">
+                    <input type="number" id="quad-c" placeholder="c">
+                </div>
+                <button class="btn-equal solve-btn" onclick="solveQuadratic()">Solve Quadratic</button>
+            </div>
 
-            <!-- Standard -->
-            <button class="btn-clear" onclick="clearDisplay()">AC</button>
-            <button class="btn-del" onclick="deleteLast()">DEL</button>
-            <button class="btn-op" onclick="appendToDisplay('(')">(</button>
-            <button class="btn-op" onclick="appendToDisplay(')')">)</button>
-
-            <!-- Numbers -->
-            <button onclick="appendToDisplay('7')">7</button>
-            <button onclick="appendToDisplay('8')">8</button>
-            <button onclick="appendToDisplay('9')">9</button>
-            <button class="btn-op" onclick="appendToDisplay('/')">÷</button>
-
-            <button onclick="appendToDisplay('4')">4</button>
-            <button onclick="appendToDisplay('5')">5</button>
-            <button onclick="appendToDisplay('6')">6</button>
-            <button class="btn-op" onclick="appendToDisplay('*')">×</button>
-
-            <button onclick="appendToDisplay('1')">1</button>
-            <button onclick="appendToDisplay('2')">2</button>
-            <button onclick="appendToDisplay('3')">3</button>
-            <button class="btn-op" onclick="appendToDisplay('-')">−</button>
-
-            <button onclick="appendToDisplay('0')">0</button>
-            <button onclick="appendToDisplay('.')">.</button>
-            <button class="btn-equal" onclick="calculate()">=</button>
-            <button class="btn-op" onclick="appendToDisplay('+')">+</button>
+            <div id="solver-result" class="solver-result">Result will appear here...</div>
         </div>
     </div>
     <script src="script.js"></script>
